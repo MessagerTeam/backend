@@ -132,3 +132,24 @@ https://app.example.com/
 ├── /hubs/chat     → 127.0.0.1:8080 (WebSocket)
 └── /health        → 127.0.0.1:8080 (по желанию)
 ```
+
+## 5. CORS
+
+При схеме same-origin CORS не нужен: браузер видит один домен.
+
+Если фронт открывается с другого origin, перечислить их через запятую
+в `.env` на сервере:
+
+```dotenv
+CORS_ALLOWED_ORIGINS=https://app.example.com,https://admin.example.com
+```
+
+После изменения пересоздать gateway:
+
+```bash
+docker compose up -d gateway
+```
+
+В Production разрешены только эти точные origin'ы. Флаг
+`CORS_ALLOW_ALL_IN_DEVELOPMENT` из локального compose в Production
+игнорируется — открытый CORS существует только в Development.

@@ -140,6 +140,7 @@ services:
       Cors__AllowedOrigins__1: http://localhost:19006
       Cors__AllowedOrigins__2: http://localhost:${USER_SERVICE_PORT:-5001}
       Cors__AllowedOrigins__3: http://localhost:${CHAT_SERVICE_PORT:-5002}
+      Cors__AllowAllInDevelopment: ${CORS_ALLOW_ALL_IN_DEVELOPMENT:-true}
     depends_on:
       user-service:
         condition: service_healthy
@@ -148,7 +149,7 @@ services:
       realtime-service:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${GATEWAY_PORT:-5000}:8080"
+      - "${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_PORT:-5000}:8080"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
       interval: 10s
