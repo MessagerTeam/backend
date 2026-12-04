@@ -93,6 +93,11 @@ docker compose down -v
 | `RABBITMQ_DEFAULT_USER/PASS` | доступ к RabbitMQ |
 | `JWT_SECRET` | HS256-секрет, одинаковый для всех сервисов |
 | `JWT_ISSUER` / `JWT_AUDIENCE` | проверка JWT |
+| `CORS_ALLOW_ALL_IN_DEVELOPMENT` | открыть CORS для любых origin в Development (LAN, iOS, Expo) |
+| `GATEWAY_BIND` | `127.0.0.1` — только ПК, `0.0.0.0` — доступ с телефона в LAN |
+
+В Production открытый CORS не работает: gateway берёт только точные
+`CORS_ALLOWED_ORIGINS` из `deploy/.env` (см. `deploy/README.md`).
 
 `deploy/init-db.sh` создаёт базы `messenger_users`, `messenger_chat`
 и роли `user_service`, `chat_service`. Скрипт идемпотентен.
